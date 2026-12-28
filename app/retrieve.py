@@ -69,9 +69,13 @@ class Retriever:
 
 
 if __name__ == "__main__":
-    question = " ".join(sys.argv[1:]) or "What is the checklist for key management?"
     retriever = Retriever()
-    print("Question:", question)
-    for r in retriever.search(question):
-        print(f"  {r['score']:.3f}  page {r['page']}  {r['topic']}  ({r['section']})")
+    while True:
+        question = input("\nAsk a question (or type exit): ").strip()
+        if question.lower() == "exit":
+            break
+        if not question:
+            continue
+        for r in retriever.search(question):
+            print(f"  {r['score']:.3f}  page {r['page']}  {r['topic']}  ({r['section']})")
     retriever.close()
